@@ -527,7 +527,7 @@ function solveCube(cube) {
     return idaStar(
       [c2.cornPerm, c2.edgePermUD, c2.edgePermE],
       [t.mt.cornPermMove, t.mt.edgePermUDMove, t.mt.edgePermEMove],
-      h2, MOVES10, 20, 10000000,
+      h2, MOVES10, 20, 20000000,
     );
   };
   if (dbg) console.error('start coords twist=' + c1.twist + ' flip=' + c1.flip + ' slice=' + c1.slice + ' h=' + h1([c1.twist, c1.flip, c1.slice]));
@@ -543,7 +543,7 @@ function solveCube(cube) {
   const p1s = idaStarSolutions(
     [c1.twist, c1.flip, c1.slice],
     [t.mt.twistMove, t.mt.flipMove, t.mt.sliceMove],
-    h1, MOVES18, 13, 5000000, 6, 2,
+    h1, MOVES18, 15, 10000000, 30, 5,
   );
   if (dbg) console.error('phase1 routes: ' + p1s.length + ' (' + p1s.map((p) => p.length).join(',') + ' moves)');
   if (p1s.length === 0) return null;
